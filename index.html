@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<!-- saved from url=(0072)file:///C:/Users/Kai%20Eriksen/Downloads/smykkeuret_beacon_mockup_1.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CartBooster Beacon — Smykkeuret.dk Mockup</title>
+<link href="./CartBooster Beacon — Smykkeuret.dk Mockup_files/css2" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #B89A6A;
+    --gold-light: #D4B896;
+    --gold-dark: #8A7050;
+    --cream: #F9F5F0;
+    --warm-white: #FDFAF6;
+    --charcoal: #2C2825;
+    --mid: #6B6057;
+    --light-border: #E8DDD2;
+  }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: #1a1715;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 40px 20px;
+    gap: 60px;
+  }
+
+  .section-label {
+    font-family: 'Jost', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-align: center;
+    margin-bottom: 8px;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 300;
+    color: #f0ece6;
+    text-align: center;
+    margin-bottom: 32px;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── FAKE BROWSER CHROME ── */
+  .browser {
+    width: 100%;
+    max-width: 860px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.6);
+  }
+
+  .browser-bar {
+    background: #2e2b28;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .browser-dots { display: flex; gap: 6px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot-r { background: #ff5f57; }
+  .dot-y { background: #febc2e; }
+  .dot-g { background: #28c840; }
+
+  .browser-url {
+    flex: 1;
+    background: #3d3a36;
+    border-radius: 5px;
+    padding: 4px 12px;
+    font-size: 11px;
+    color: #a09890;
+    font-family: 'Jost', monospace;
+  }
+
+  /* ── FAKE WEBSITE BG ── */
+  .site-bg {
+    background: var(--warm-white);
+    padding: 28px 24px 24px;
+    position: relative;
+    min-height: 420px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--light-border);
+    margin-bottom: 18px;
+  }
+
+  .site-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--charcoal);
+    letter-spacing: 2px;
+  }
+  .site-logo span { color: var(--gold); }
+
+  .site-nav { display: flex; gap: 18px; }
+  .site-nav a {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--mid);
+    text-decoration: none;
+    font-weight: 400;
+  }
+
+  .site-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px;
+    flex: 1;
+    opacity: 0.25;
+    filter: blur(1.5px);
+  }
+
+  .product-card {
+    background: var(--cream);
+    border-radius: 4px;
+    height: 140px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 12px;
+  }
+
+  .product-img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+  }
+
+  .product-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 12px;
+    color: var(--charcoal);
+    text-align: center;
+  }
+
+  .product-price {
+    font-size: 10px;
+    color: var(--gold-dark);
+    margin-top: 3px;
+    font-weight: 500;
+  }
+
+  /* ── OVERLAY ── */
+  .overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(44, 40, 37, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(2px);
+    border-radius: 0;
+  }
+
+  /* ── POPUP ── */
+  .popup {
+    background: var(--warm-white);
+    width: 560px;
+    max-width: 90%;
+    border-radius: 3px;
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+    animation: popIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    position: relative;
+  }
+
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.92) translateY(12px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  /* LEFT image panel */
+  .popup-image {
+    background: linear-gradient(160deg, #e8ddd0 0%, #d4c4b0 100%);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .popup-image::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='200' height='300' viewBox='0 0 200 300' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='100' cy='80' r='60' fill='none' stroke='%23B89A6A' stroke-width='0.5' opacity='0.4'/%3E%3Ccircle cx='100' cy='80' r='40' fill='none' stroke='%23B89A6A' stroke-width='0.3' opacity='0.3'/%3E%3C/svg%3E") center 30px no-repeat;
+  }
+
+  .ring-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -60%);
+    font-size: 56px;
+    filter: drop-shadow(0 8px 16px rgba(0,0,0,0.15));
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translate(-50%, -60%); }
+    50%       { transform: translate(-50%, -66%); }
+  }
+
+  .popup-image-label {
+    position: relative;
+    z-index: 1;
+    padding: 16px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11px;
+    font-weight: 300;
+    color: var(--gold-dark);
+    letter-spacing: 1px;
+    text-align: center;
+  }
+
+  /* RIGHT content panel */
+  .popup-content {
+    padding: 32px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+    position: relative;
+  }
+
+  .popup-close {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    font-size: 16px;
+    color: var(--mid);
+    cursor: pointer;
+    line-height: 1;
+    opacity: 0.5;
+    font-weight: 300;
+  }
+
+  .popup-eyebrow {
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+  }
+
+  .popup-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 400;
+    color: var(--charcoal);
+    line-height: 1.2;
+  }
+
+  .popup-headline em {
+    font-style: italic;
+    color: var(--gold-dark);
+  }
+
+  .popup-body {
+    font-size: 12px;
+    font-weight: 300;
+    color: var(--mid);
+    line-height: 1.7;
+  }
+
+  .popup-code-box {
+    background: var(--cream);
+    border: 1px dashed var(--gold-light);
+    border-radius: 2px;
+    padding: 8px 14px;
+    font-family: 'Jost', monospace;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    color: var(--gold-dark);
+    text-align: center;
+  }
+
+  .popup-cta {
+    background: var(--charcoal);
+    color: var(--warm-white);
+    border: none;
+    padding: 12px 20px;
+    font-family: 'Jost', sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+    width: 100%;
+  }
+
+  .popup-cta:hover { background: var(--gold-dark); }
+
+  .popup-cta-gold {
+    background: transparent;
+    color: var(--gold-dark);
+    border: 1px solid var(--gold-light);
+    padding: 12px 20px;
+    font-family: 'Jost', sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    width: 100%;
+    margin-top: -6px;
+  }
+
+  .popup-cta-gold:hover { background: var(--gold); color: white; }
+
+  .popup-fine {
+    font-size: 9px;
+    color: #aaa;
+    text-align: center;
+    line-height: 1.5;
+  }
+
+  /* ── TAB DEMO ── */
+  .tab-demo-wrap {
+    width: 100%;
+    max-width: 860px;
+  }
+
+  .tab-bar {
+    background: #2e2b28;
+    display: flex;
+    align-items: flex-end;
+    padding: 10px 14px 0;
+    gap: 3px;
+    border-radius: 10px 10px 0 0;
+  }
+
+  .tab {
+    padding: 8px 16px 6px;
+    border-radius: 6px 6px 0 0;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: all 0.3s;
+    max-width: 200px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .tab.inactive {
+    background: #3d3a36;
+    color: #8a8278;
+  }
+
+  .tab.active {
+    background: var(--warm-white);
+    color: var(--charcoal);
+    font-weight: 500;
+  }
+
+  .tab-favicon { font-size: 12px; }
+
+  .tab-content-area {
+    background: var(--warm-white);
+    border-radius: 0 0 10px 10px;
+    padding: 28px;
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .tab-explain {
+    font-size: 12px;
+    color: var(--mid);
+    font-weight: 300;
+    text-align: center;
+  }
+
+  .beacon-badge {
+    background: var(--charcoal);
+    color: var(--warm-white);
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.6; }
+  }
+
+  /* ── SWITCHER ── */
+  .switcher {
+    display: flex;
+    background: #2e2b28;
+    border-radius: 30px;
+    padding: 4px;
+    gap: 4px;
+  }
+
+  .switch-btn {
+    padding: 8px 22px;
+    border-radius: 24px;
+    border: none;
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+
+  .switch-btn.on  { background: var(--gold); color: var(--charcoal); }
+  .switch-btn.off { background: transparent; color: #7a7068; }
+
+  /* ── STATS SECTION ── */
+  .stats-card {
+    width: 100%;
+    max-width: 860px;
+    background: #232019;
+    border: 1px solid #3a3530;
+    border-radius: 10px;
+    padding: 28px 32px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stats-card::before {
+    content: 'SMYKKEURET.DK · SIMILARWEB DATA';
+    position: absolute;
+    top: 14px;
+    right: 20px;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    opacity: 0.7;
+  }
+
+  .stat-item {
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    border-right: 1px solid #3a3530;
+    border-bottom: 1px solid #3a3530;
+  }
+
+  .stat-item:nth-child(3n) { border-right: none; }
+  .stat-item:nth-child(n+4) { border-bottom: none; }
+
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 300;
+    color: #f0ece6;
+    line-height: 1;
+  }
+
+  .stat-num .highlight { color: var(--gold); }
+
+  .stat-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #7a7068;
+    font-weight: 400;
+  }
+
+  .stat-insight {
+    font-size: 10px;
+    color: var(--gold);
+    font-style: italic;
+    margin-top: 2px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    line-height: 1.3;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    width: 100%;
+    max-width: 860px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .divider-line { flex: 1; height: 1px; background: #3a3530; }
+  .divider-text { font-size: 10px; letter-spacing: 3px; color: #5a5248; text-transform: uppercase; }
+</style>
+</head>
+<body>
+
+<!-- ── STATS ── -->
+<div style="text-align:center">
+  <div class="section-label">SimilarWeb · April 2026</div>
+  <div class="section-title">Smykkeuret.dk — Traffic Snapshot</div>
+</div>
+
+<div class="stats-card">
+  <div class="stat-item">
+    <div class="stat-num">23<span class="highlight">.8K</span></div>
+    <div class="stat-label">Monthly Visits</div>
+    <div class="stat-insight">~800 potential buyers per day</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num"><span class="highlight">95</span>%</div>
+    <div class="stat-label">Bounce Rate</div>
+    <div class="stat-insight">22,600 visitors leave without converting</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">1<span class="highlight">.05</span></div>
+    <div class="stat-label">Pages Per Visit</div>
+    <div class="stat-insight">Visitors rarely explore beyond landing</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">00:<span class="highlight">02</span></div>
+    <div class="stat-label">Avg. Visit Duration</div>
+    <div class="stat-insight">Attention is short — distraction wins fast</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">#<span class="highlight">1.4M</span></div>
+    <div class="stat-label">Global Rank</div>
+    <div class="stat-insight">Room to grow — the right tools help</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">#<span class="highlight">11.5K</span></div>
+    <div class="stat-label">Denmark Rank</div>
+    <div class="stat-insight">Strong local presence to build on</div>
+  </div>
+</div>
+
+<div class="divider">
+  <div class="divider-line"></div>
+  <div class="divider-text">Beacon Popup Mockups</div>
+  <div class="divider-line"></div>
+</div>
+
+<!-- ── SWITCHER ── -->
+<div style="text-align:center">
+  <div class="section-label">Toggle between variants</div>
+  <div class="section-title">How Beacon Would Look on Smykkeuret.dk</div>
+</div>
+
+<div class="switcher">
+  <button class="switch-btn on" id="btn-nodiscount" onclick="showVariant(&#39;nodiscount&#39;)">Without Discount</button>
+  <button class="switch-btn off" id="btn-discount" onclick="showVariant(&#39;discount&#39;)">With Discount Code</button>
+</div>
+
+<!-- ── VARIANT A: No discount ── -->
+<div id="variant-nodiscount" class="browser" style="width:100%;max-width:860px;">
+  <div class="browser-bar">
+    <div class="browser-dots">
+      <div class="dot dot-r"></div>
+      <div class="dot dot-y"></div>
+      <div class="dot dot-g"></div>
+    </div>
+    <div class="browser-url">smykkeuret.dk/collections/ringe/sterling-solv-ring</div>
+  </div>
+  <div class="site-bg">
+    <!-- Blurred site background -->
+    <div class="site-header">
+      <div class="site-logo">SMYKKE<span>URET</span></div>
+      <div class="site-nav">
+        <a href="file:///C:/Users/Kai%20Eriksen/Downloads/smykkeuret_beacon_mockup_1.html#">Smykker</a>
+        <a href="file:///C:/Users/Kai%20Eriksen/Downloads/smykkeuret_beacon_mockup_1.html#">Ure</a>
+        <a href="file:///C:/Users/Kai%20Eriksen/Downloads/smykkeuret_beacon_mockup_1.html#">Mærker</a>
+        <a href="file:///C:/Users/Kai%20Eriksen/Downloads/smykkeuret_beacon_mockup_1.html#">Tilbud</a>
+      </div>
+    </div>
+    <div class="site-content">
+      <div class="product-card"><div class="product-img">💍</div><div class="product-name">Sterling Ring</div><div class="product-price">DKK 349</div></div>
+      <div class="product-card"><div class="product-img">⌚</div><div class="product-name">Skagen Watch</div><div class="product-price">DKK 1.295</div></div>
+      <div class="product-card"><div class="product-img">📿</div><div class="product-name">Gold Necklace</div><div class="product-price">DKK 795</div></div>
+    </div>
+    <!-- Overlay + popup -->
+    <div class="overlay">
+      <div class="popup">
+        <div class="popup-image">
+          <div class="ring-icon">💍</div>
+          <div class="popup-image-label">Dansk kvalitet siden 1960</div>
+        </div>
+        <div class="popup-content">
+          <div class="popup-close">✕</div>
+          <div class="popup-eyebrow">Stadig her?</div>
+          <div class="popup-headline">Dit smykke<br><em>venter på dig</em></div>
+          <div class="popup-body">Du kiggede på noget smukt. Vi gemmer det til dig — færdiggør dit køb nu og få gratis levering over 499 kr.</div>
+          <button class="popup-cta">Fortsæt mit køb →</button>
+          <div class="popup-fine">Fri fragt · 60 dages returret · Sikker betaling</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── VARIANT B: Discount ── -->
+<div id="variant-discount" class="browser" style="width:100%;max-width:860px;display:none;">
+  <div class="browser-bar">
+    <div class="browser-dots">
+      <div class="dot dot-r"></div>
+      <div class="dot dot-y"></div>
+      <div class="dot dot-g"></div>
+    </div>
+    <div class="browser-url">smykkeuret.dk/collections/ure/skagen</div>
+  </div>
+  <div class="site-bg">
+    <div class="site-header">
+      <div class="site-logo">SMYKKE<span>URET</span></div>
+      <div class="site-nav">
+        <a href="file:///C:/Users/Kai%20Eriksen/Downloads/smykkeuret_beacon_mockup_1.html#">Smykker</a>
+        <a href="file:///C:/Users/Kai%20Eriksen/Downloads/smykkeuret_beacon_mockup_1.html#">Ure</a>
+        <a href="file:///C:/Users/Kai%20Eriksen/Downloads/smykkeuret_beacon_mockup_1.html#">Mærker</a>
+        <a href="file:///C:/Users/Kai%20Eriksen/Downloads/smykkeuret_beacon_mockup_1.html#">Tilbud</a>
+      </div>
+    </div>
+    <div class="site-content">
+      <div class="product-card"><div class="product-img">⌚</div><div class="product-name">Skagen Watch</div><div class="product-price">DKK 1.295</div></div>
+      <div class="product-card"><div class="product-img">💍</div><div class="product-name">Gold Ring</div><div class="product-price">DKK 695</div></div>
+      <div class="product-card"><div class="product-img">📿</div><div class="product-name">Necklace</div><div class="product-price">DKK 495</div></div>
+    </div>
+    <div class="overlay">
+      <div class="popup">
+        <div class="popup-image">
+          <div class="ring-icon">⌚</div>
+          <div class="popup-image-label">Kvalitetsure fra 1960</div>
+        </div>
+        <div class="popup-content">
+          <div class="popup-close">✕</div>
+          <div class="popup-eyebrow">Vent — en gave til dig</div>
+          <div class="popup-headline">Tag <em>10% rabat</em><br>med dig hjem</div>
+          <div class="popup-body">Du fortjener lidt ekstra. Brug koden herunder og spar 10% på dit køb i dag.</div>
+          <div class="popup-code-box">SMYKKE10</div>
+          <button class="popup-cta">Brug koden nu →</button>
+          <button class="popup-cta-gold">Se mere først</button>
+          <div class="popup-fine">*Gælder på udvalgte varer. Kan ikke kombineres med andre tilbud.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── TAB DEMO ── -->
+<div class="divider">
+  <div class="divider-line"></div>
+  <div class="divider-text">The Beacon Tab Effect</div>
+  <div class="divider-line"></div>
+</div>
+
+<div class="tab-demo-wrap">
+  <div class="section-label" style="color:#7a7068;text-align:center;margin-bottom:6px">When visitor switches to another tab — Beacon activates</div>
+  <div class="tab-bar">
+    <div class="tab inactive"><span class="tab-favicon">💍</span><span id="beacon-tab-text">smykkeuret.dk</span></div>
+    <div class="tab inactive">📧 Gmail</div>
+    <div class="tab active">🐦 Twitter</div>
+  </div>
+  <div class="tab-content-area">
+    <div class="tab-explain">The Smykkeuret tab title dynamically changes to catch the visitor's eye:</div>
+    <div class="beacon-badge" id="beacon-preview" style="opacity: 1; transition: opacity 0.4s;">💍 Glem det ikke...</div>
+    <div class="tab-explain" style="font-size:11px;color:#bbb;">Cycles through personalised messages — pulling the visitor back</div>
+  </div>
+</div>
+
+<script>
+  function showVariant(v) {
+    document.getElementById('variant-nodiscount').style.display = v === 'nodiscount' ? 'block' : 'none';
+    document.getElementById('variant-discount').style.display   = v === 'discount'   ? 'block' : 'none';
+    document.getElementById('btn-nodiscount').className = 'switch-btn ' + (v === 'nodiscount' ? 'on' : 'off');
+    document.getElementById('btn-discount').className   = 'switch-btn ' + (v === 'discount'   ? 'on' : 'off');
+  }
+
+  // Beacon tab animation
+  const messages = [
+    '⏳ Din kurv venter...',
+    '🎁 10% rabat venter!',
+    '💍 Glem det ikke...',
+    '✨ Kom tilbage!',
+    '🛍️ Stadig på lager',
+  ];
+  let i = 0;
+  setInterval(() => {
+    i = (i + 1) % messages.length;
+    const el = document.getElementById('beacon-preview');
+    el.style.opacity = '0';
+    setTimeout(() => {
+      el.textContent = messages[i];
+      el.style.opacity = '1';
+      el.style.transition = 'opacity 0.4s';
+    }, 300);
+  }, 2200);
+</script>
+
+
+</body></html>
